@@ -1,27 +1,37 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Xml.Linq;
 
 namespace Circus_train.Models
 {
     internal class Animal
     {
-        enum AnimalDiet
+        public Diet diet { get; }
+        public Size size { get; }
+
+        public enum Diet // enums are standard private
         {
-            CARNIVORE,
-            HERBIVORE
+            Carnivore,
+            Herbivore
         }
 
-        enum AnimalSize
+        public enum Size
         {
-            SMALL = 1,
-            MEDIUM = 3,
-            BIG = 5
+            Small = 1,
+            Medium = 3,
+            Big = 5
         }
 
-        public Animal()
+        public Animal(Diet diet, Size size)
         {
+            this.diet = diet;
+            this.size = size;
+        }
 
+        public bool BigCarnivore()
+        {
+            return diet == Diet.Carnivore && size == Size.Big;
         }
     }
 }
