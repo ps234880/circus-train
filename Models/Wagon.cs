@@ -7,5 +7,7 @@ namespace Circus_train.Models
     internal class Wagon
     {
         private const int Capacity = 10;
+
+        public List <Animal> Animals = new List<Animal> ();
     }
 }
