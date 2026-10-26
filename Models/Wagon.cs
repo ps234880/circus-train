@@ -7,8 +7,6 @@ namespace Circus_train.Models
 {
     internal abstract class Wagon
     {
-        private const int Capacity = 10;
-
         private List<Animal> _animals = new List<Animal>();
 
         public List<Animal> Animals
@@ -18,18 +16,7 @@ namespace Circus_train.Models
 
         public abstract bool CanAddAnimal(Animal animal);
 
-        public bool CanFitAnimal(Animal animal)
-        {
-            int totalPoints = 0;
-
-            foreach (Animal existingAnimal in Animals)
-            {
-                totalPoints += (int)existingAnimal.size;
-            }
-
-            return totalPoints + (int)animal.size <= Capacity
-                && CanAddAnimal(animal);
-        }
+        public abstract bool CanFitAnimal(Animal animal);
 
         public bool AddAnimal(Animal animal)
         {

@@ -41,7 +41,6 @@ namespace Circus_train
 
         public void AddAnimal(Animal animal)
         {
-            // Try existing wagons first
             foreach (Wagon wagon in Wagons)
             {
                 if (wagon.AddAnimal(animal))
@@ -50,7 +49,27 @@ namespace Circus_train
                 }
             }
 
-            // Try a new experimental wagon
+            if (CanAddExperimentalWagon())
+            {
+                Wagon experimentalWagon = new ExperimentalWagon();
+
+                if (experimentalWagon.AddAnimal(animal))
+                {
+                    AddWagon(experimentalWagon);
+                    return;
+                }
+            }
+
+            Wagon standardWagon = new StandardWagon();
+
+            if (standardWagon.AddAnimal(animal))
+            {
+                AddWagon(standardWagon);
+            }
+        }
+
+        private bool CanAddExperimentalWagon()
+        {
             int experimentalCount = 0;
 
             foreach (Wagon wagon in Wagons)
@@ -61,25 +80,9 @@ namespace Circus_train
                 }
             }
 
-            if (experimentalCount < 4)
-            {
-                Wagon experimentalWagon = new ExperimentalWagon();
-
-                if (experimentalWagon.AddAnimal(animal))
-                {
-                    Wagons.Add(experimentalWagon);
-                    return;
-                }
-            }
-
-            // If it doesn't fit, create a standard wagon
-            Wagon standardWagon = new StandardWagon();
-
-            if (standardWagon.AddAnimal(animal))
-            {
-                Wagons.Add(standardWagon);
-            }
+            return experimentalCount < 4;
         }
+
         public override string ToString()
         {
             string result = "";
