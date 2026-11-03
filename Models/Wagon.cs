@@ -1,26 +1,23 @@
-﻿using System;
+﻿using Circus_train.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Text;
 
 namespace Circus_train.Models
 {
-    internal abstract class Wagon
+    public abstract class Wagon : IWagon
     {
-        private List<Animal> _animals = new List<Animal>();
-
-        public List<Animal> Animals
-        {
-            get { return _animals; }
-        }
-
+        // stores animal in wagon met de get property zodat je Animals. kan doen
+        public List<Animal> Animals { get; } = new List<Animal>();
+        
         public abstract bool CanAddAnimal(Animal animal);
 
         public abstract bool CanFitAnimal(Animal animal);
 
         public bool AddAnimal(Animal animal)
         {
-            if (CanFitAnimal(animal))
+            if (CanAddAnimal(animal) && CanFitAnimal(animal))
             {
                 Animals.Add(animal);
                 return true;
