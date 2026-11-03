@@ -5,25 +5,25 @@ using System.Xml.Linq;
 
 namespace Circus_train.Models
 {
-    internal class Animal
+    public class Animal
     {
-        public Diet diet { get; }
-        public Size size { get; }
+        public Diet Diet { get; }
+        public Size Size { get; }
 
         public Animal(Diet diet, Size size)
         {
-            this.diet = diet;
-            this.size = size;
+            this.Diet = diet;
+            this.Size = size;
         }
 
         public bool Eats(Animal animal)
         {
-            return diet == Diet.Carnivore && animal.size <= size;
+            return Diet == Diet.Carnivore && animal.Size <= Size;
         }
 
         public override string ToString()
         {
-            return $"{size} {diet} {(int)size}";
+            return $"{Size} {Diet} {(int)Size}";
         }
     }
 }
