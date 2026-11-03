@@ -1,56 +1,43 @@
-﻿using Circus_train.Models;
+﻿using Circus_train.Interfaces;
+using Circus_train.Models;
 using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using System.Text;
 
 namespace Circus_train
 {
-    internal class Train
+    public class Train
     {
         private const int MaxExperimentalWagons = 4;
-        private List<Wagon> _wagons = new List<Wagon>();
+        // met de get kan je het oproepen door  .
+        public List<IWagon> Wagons { get; } = new List<IWagon>();
 
-        public List<Wagon> Wagons
-        {
-            get { return _wagons; }
-        }
-
+        // voegt wagon in trein
         public bool AddWagon(Wagon wagon)
         {
-            if (wagon is ExperimentalWagon)
+            if (wagon is not ExperimentalWagon || CanAddExperimentalWagon())
             {
-                int count = 0;
-
-                foreach (Wagon existingWagon in _wagons)
-                {
-                    if (existingWagon is ExperimentalWagon)
-                    {
-                        count++;
-                    }
-                }
-
-                if (count >= MaxExperimentalWagons)
-                {
-                    return false;
-                }
+                Wagons.Add(wagon);
+                return true;
             }
 
-            _wagons.Add(wagon);
-            return true;
+            return false;
         }
 
-        public void AddAnimal(Animal animal)
+        //voegt animal in passende wagon
+        public void AddAnimalInWagon(Animal animal)
         {
+            // Try existing wagons first
             foreach (Wagon wagon in Wagons)
             {
                 if (wagon.AddAnimal(animal))
-                {
                     return;
-                }
             }
 
             if (CanAddExperimentalWagon())
             {
+                // create experimental wagon instance
                 Wagon experimentalWagon = new ExperimentalWagon();
 
                 if (experimentalWagon.AddAnimal(animal))
@@ -70,17 +57,15 @@ namespace Circus_train
 
         private bool CanAddExperimentalWagon()
         {
-            int experimentalCount = 0;
+            int count = 0;
 
             foreach (Wagon wagon in Wagons)
             {
                 if (wagon is ExperimentalWagon)
-                {
-                    experimentalCount++;
-                }
+                    count++;
             }
-
-            return experimentalCount < 4;
+            // true als count lager is dan de max
+            return count < MaxExperimentalWagons;
         }
 
         public override string ToString()
