@@ -12,26 +12,12 @@ namespace Circus_train.Models
         {
             // max 2 animals en checkt de huidige animals
             return Animals.Count < MaxAnimals
-                && animal.Size != Size.Big;
+                && animal.Size < Size.Big;
         }
 
         public override bool CanAddAnimal(Animal animal)
         {
-            if (Animals.Count == 0)
-            {
-                return true;
-            }
-
-            // checkt the animal already inside
-            Animal existingAnimal = Animals[0];
-
-            // checkt de nieuwe en huidige animal die in de wagon zit
-            if (animal.Diet == Diet.Herbivore && existingAnimal.Diet == Diet.Herbivore)
-            {
-                return false;
-            }
-
-            return true;
+            return animal.Diet == Diet.Herbivore || animal.Diet == Diet.Carnivore;
         }
     }
 }
