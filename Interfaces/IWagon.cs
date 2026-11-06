@@ -9,6 +9,6 @@ namespace Circus_train.Interfaces
     {
         bool CanAddAnimal(Animal animal);
         bool CanFitAnimal(Animal animal);
-        bool AddAnimal(Animal animal);
+        bool TryAddAnimal(Animal animal);
     }
 }

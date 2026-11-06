@@ -15,14 +15,14 @@ namespace Circus_train.Models
 
         public abstract bool CanFitAnimal(Animal animal);
 
-        public bool AddAnimal(Animal animal)
+        public bool TryAddAnimal(Animal animal)
         {
+            // niet Solid Single. kan wel maar miss een probleem
             if (CanAddAnimal(animal) && CanFitAnimal(animal))
             {
                 Animals.Add(animal);
                 return true;
             }
-
             return false;
         }
 
