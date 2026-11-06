@@ -2,7 +2,6 @@
 using Circus_train.Models;
 using System;
 using System.Collections.Generic;
-using System.Runtime.InteropServices;
 using System.Text;
 
 namespace Circus_train
@@ -10,47 +9,72 @@ namespace Circus_train
     public class Train
     {
         private const int MaxExperimentalWagons = 4;
-        // met de get kan je het oproepen door  .
-        public List<IWagon> Wagons { get; } = new List<IWagon>();
+        // dit is niet instance maar een lege lijst van wagons
+        private readonly List<IWagon> _wagons = new List<IWagon>();
+        private readonly IWagonFactory _wagonFactory;
+        
+        public IReadOnlyList<IWagon> Wagons
+        {
+            get
+            {
+                return _wagons.AsReadOnly();
+            }
+        }
+
+        public Train(IWagonFactory wagonFactory)
+        {
+            _wagonFactory = wagonFactory;
+        }
+ 
+        public void AddAnimals(List<Animal> animals)
+        {
+            foreach (Animal animal in animals)
+            {
+                AddAnimal(animal);
+            }
+        }
 
         // voegt wagon in trein
-        public bool AddWagon(Wagon wagon)
+        public bool AddWagon(IWagon wagon)
         {
-            if (wagon is not ExperimentalWagon || CanAddExperimentalWagon())
-            {
-                Wagons.Add(wagon);
-                return true;
-            }
+            if (wagon is ExperimentalWagon && !CanAddExperimentalWagon())
+                return false;
 
-            return false;
+            // voegt wagon toe aan de trein lijst van wagons
+            _wagons.Add(wagon);
+            return true;
         }
 
         //voegt animal in passende wagon
-        public void AddAnimalInWagon(Animal animal)
+        public void AddAnimal(Animal animal)
         {
-            // Try existing wagons first
-            foreach (Wagon wagon in Wagons)
+            // probeert eerst de bestaande wagons om te kijken of er een passende wagon is
+            foreach (IWagon wagon in _wagons)
             {
-                if (wagon.AddAnimal(animal))
+                // probeert het dier toe te voegen aan de huidige wagon
+                if (wagon.TryAddAnimal(animal))
                     return;
             }
 
             if (CanAddExperimentalWagon())
             {
-                // create experimental wagon instance
-                Wagon experimentalWagon = new ExperimentalWagon();
+                IWagon experimentalWagon = _wagonFactory.CreateExperimentalWagon();
 
-                if (experimentalWagon.AddAnimal(animal))
+                // checkt of het dier in de nieuwe experimental wagon past en mag
+                if (experimentalWagon.TryAddAnimal(animal))
                 {
+                    // voegt de experimental wagon toe aan de trein
                     AddWagon(experimentalWagon);
                     return;
                 }
             }
 
-            Wagon standardWagon = new StandardWagon();
+            IWagon standardWagon = _wagonFactory.CreateStandardWagon();
 
-            if (standardWagon.AddAnimal(animal))
+            // checkt of het dier in de nieuwe standard wagon past en mag
+            if (standardWagon.TryAddAnimal(animal))
             {
+                // voegt de standard wagon toe aan de trein
                 AddWagon(standardWagon);
             }
         }
@@ -59,7 +83,7 @@ namespace Circus_train
         {
             int count = 0;
 
-            foreach (Wagon wagon in Wagons)
+            foreach (IWagon wagon in _wagons)
             {
                 if (wagon is ExperimentalWagon)
                     count++;
@@ -72,10 +96,10 @@ namespace Circus_train
         {
             string result = "";
 
-            for (int i = 0; i < Wagons.Count; i++)
+            for (int i = 0; i < _wagons.Count; i++)
             {
                 result += $"Wagon {i + 1}\n";
-                result += Wagons[i].ToString();
+                result += _wagons[i].ToString();
                 result += "\n";
             }
 
