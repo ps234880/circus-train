@@ -1,44 +1,34 @@
 ﻿using Circus_train;
+using Circus_train.Factories;
+using Circus_train.Interfaces;
 using Circus_train.Models;
 
-Train train = new Train();
-List<Animal> animals =
-[
-    new Animal(Diet.Carnivore, Size.Big),
-    new Animal(Diet.Carnivore, Size.Big),
-    new Animal(Diet.Herbivore, Size.Big),
-    new Animal(Diet.Herbivore, Size.Medium),
-    new Animal(Diet.Carnivore, Size.Small),
-    new Animal(Diet.Carnivore, Size.Small),
-    new Animal(Diet.Herbivore, Size.Small),
-    new Animal(Diet.Carnivore, Size.Big),
-    new Animal(Diet.Carnivore, Size.Big),
-    new Animal(Diet.Herbivore, Size.Big),
-    new Animal(Diet.Carnivore, Size.Big),
-    new Animal(Diet.Carnivore, Size.Big),
-    new Animal(Diet.Herbivore, Size.Big),
-    new Animal(Diet.Herbivore, Size.Medium),
-    new Animal(Diet.Carnivore, Size.Small),
-    new Animal(Diet.Carnivore, Size.Small),
-    new Animal(Diet.Herbivore, Size.Small),
-    new Animal(Diet.Herbivore, Size.Big),
-    new Animal(Diet.Herbivore, Size.Medium),
-    new Animal(Diet.Carnivore, Size.Small),
-    new Animal(Diet.Carnivore, Size.Small),
-    new Animal(Diet.Herbivore, Size.Small),
-    new Animal(Diet.Carnivore, Size.Big),
-    new Animal(Diet.Carnivore, Size.Big),
-    new Animal(Diet.Herbivore, Size.Big),
-];
+AnimalFactory animalFactory = new AnimalFactory();
+IWagonFactory wagonFactory = new WagonFactory();
 
-foreach (Animal animal in animals)
-{
-    train.AddAnimalInWagon(animal);
-}
+List<Animal> animals = new List<Animal>();
+
+// Create 5 big carnivores
+animals.AddRange(animalFactory.CreateAnimals(5, Diet.Carnivore, Size.Big));
+
+// Create 5 medium carnivores
+animals.AddRange(animalFactory.CreateAnimals(5, Diet.Carnivore, Size.Medium));
+
+// Create 5 small carnivores
+animals.AddRange(animalFactory.CreateAnimals(5, Diet.Carnivore, Size.Small));
+
+// Create 5 big herbivores
+animals.AddRange(animalFactory.CreateAnimals(5, Diet.Herbivore, Size.Big));
+
+// Create 5 medium herbivores
+animals.AddRange(animalFactory.CreateAnimals(5, Diet.Herbivore, Size.Medium));
+
+// Create 5 small herbivores
+animals.AddRange(animalFactory.CreateAnimals(5, Diet.Herbivore, Size.Small));
+
+Train train = new Train(wagonFactory);
+
+// Create train and add animals
+train.AddAnimals(animals);
 
 Console.WriteLine(train);
-
-//train.Wagons.Clear();
-//train.Wagons =  new List<Wagon>();
-
-// how to protect a collection from modifying
