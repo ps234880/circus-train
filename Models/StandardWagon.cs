@@ -22,7 +22,7 @@ namespace Circus_train.Models
             return totalPoints + (int)animal.Size <= MaxWagonCapacity;
         }
 
-        public override bool CanAddAnimal(Animal animal)
+        public override bool IsAnimalDietAllowed(Animal animal)
         {
             foreach (Animal existingAnimal in Animals)
             {

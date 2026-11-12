@@ -29,6 +29,6 @@ animals.AddRange(animalFactory.CreateAnimals(5, Diet.Herbivore, Size.Small));
 Train train = new Train(wagonFactory);
 
 // Create train and add animals
-train.AddAnimals(animals);
+train.LoadAnimals(animals);
 
 Console.WriteLine(train);

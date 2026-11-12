@@ -1,4 +1,5 @@
-﻿using Circus_train.Interfaces;
+﻿using Circus_train.Factories;
+using Circus_train.Interfaces;
 using Circus_train.Models;
 using System;
 using System.Collections.Generic;
@@ -21,12 +22,19 @@ namespace Circus_train
             }
         }
 
+        // dependancy inversion
         public Train(IWagonFactory wagonFactory)
         {
             _wagonFactory = wagonFactory;
         }
- 
-        public void AddAnimals(List<Animal> animals)
+
+        // without dependancy inversion
+        //public Train()
+        //{
+        //    _wagonFactory = new WagonFactory();
+        //}
+
+        public void LoadAnimals(List<Animal> animals)
         {
             foreach (Animal animal in animals)
             {
@@ -34,14 +42,25 @@ namespace Circus_train
             }
         }
 
-        // voegt wagon in trein
-        public bool AddWagon(Wagon wagon)
+        // probeert wagon toe te voegen in de trein
+        public bool TryAddWagon(Wagon wagon)
         {
-            if (wagon is ExperimentalWagon && !CanAddExperimentalWagon())
+            if (!CanAddWagonToTrain(wagon))
+            {
                 return false;
+            }
 
-            // voegt wagon toe aan de trein lijst van wagons
             _wagons.Add(wagon);
+            return true;
+        }
+
+        private bool CanAddWagonToTrain(Wagon wagon)
+        {
+            if (wagon is ExperimentalWagon)
+            {
+                return CanAddExperimentalWagon();
+            }
+
             return true;
         }
 
@@ -53,7 +72,9 @@ namespace Circus_train
             {
                 // probeert het dier toe te voegen aan de huidige wagon
                 if (wagon.TryAddAnimal(animal))
+                {
                     return;
+                }
             }
 
             if (CanAddExperimentalWagon())
@@ -64,7 +85,7 @@ namespace Circus_train
                 if (experimentalWagon.TryAddAnimal(animal))
                 {
                     // voegt de experimental wagon toe aan de trein
-                    AddWagon(experimentalWagon);
+                    TryAddWagon(experimentalWagon);
                     return;
                 }
             }
@@ -75,7 +96,7 @@ namespace Circus_train
             if (standardWagon.TryAddAnimal(animal))
             {
                 // voegt de standard wagon toe aan de trein
-                AddWagon(standardWagon);
+                TryAddWagon(standardWagon);
             }
         }
 
@@ -86,7 +107,9 @@ namespace Circus_train
             foreach (Wagon wagon in _wagons)
             {
                 if (wagon is ExperimentalWagon)
+                {
                     count++;
+                }
             }
             // true als count lager is dan de max
             return count < MaxExperimentalWagons;

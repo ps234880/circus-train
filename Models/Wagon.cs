@@ -11,14 +11,14 @@ namespace Circus_train.Models
         // stores animal in wagon met de get property zodat je Animals. kan doen
         public List<Animal> Animals { get; } = new List<Animal>();
         
-        public abstract bool CanAddAnimal(Animal animal);
+        public abstract bool IsAnimalDietAllowed(Animal animal);
 
         public abstract bool CanFitAnimal(Animal animal);
 
         public bool TryAddAnimal(Animal animal)
         {
             // niet Solid Single. kan wel maar miss een probleem
-            if (CanAddAnimal(animal) && CanFitAnimal(animal))
+            if (IsAnimalDietAllowed(animal) && CanFitAnimal(animal))
             {
                 Animals.Add(animal);
                 return true;

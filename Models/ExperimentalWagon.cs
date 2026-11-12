@@ -15,7 +15,7 @@ namespace Circus_train.Models
                 && animal.Size < Size.Big;
         }
 
-        public override bool CanAddAnimal(Animal animal)
+        public override bool IsAnimalDietAllowed(Animal animal)
         {
             return animal.Diet == Diet.Herbivore || animal.Diet == Diet.Carnivore;
         }
