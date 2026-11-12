@@ -10,10 +10,10 @@ namespace Circus_train
     {
         private const int MaxExperimentalWagons = 4;
         // dit is niet instance maar een lege lijst van wagons
-        private readonly List<IWagon> _wagons = new List<IWagon>();
+        private readonly List<Wagon> _wagons = new List<Wagon>();
         private readonly IWagonFactory _wagonFactory;
         
-        public IReadOnlyList<IWagon> Wagons
+        public IReadOnlyList<Wagon> Wagons
         {
             get
             {
@@ -35,7 +35,7 @@ namespace Circus_train
         }
 
         // voegt wagon in trein
-        public bool AddWagon(IWagon wagon)
+        public bool AddWagon(Wagon wagon)
         {
             if (wagon is ExperimentalWagon && !CanAddExperimentalWagon())
                 return false;
@@ -49,7 +49,7 @@ namespace Circus_train
         public void AddAnimal(Animal animal)
         {
             // probeert eerst de bestaande wagons om te kijken of er een passende wagon is
-            foreach (IWagon wagon in _wagons)
+            foreach (Wagon wagon in _wagons)
             {
                 // probeert het dier toe te voegen aan de huidige wagon
                 if (wagon.TryAddAnimal(animal))
@@ -58,7 +58,7 @@ namespace Circus_train
 
             if (CanAddExperimentalWagon())
             {
-                IWagon experimentalWagon = _wagonFactory.CreateExperimentalWagon();
+                Wagon experimentalWagon = _wagonFactory.CreateExperimentalWagon();
 
                 // checkt of het dier in de nieuwe experimental wagon past en mag
                 if (experimentalWagon.TryAddAnimal(animal))
@@ -69,7 +69,7 @@ namespace Circus_train
                 }
             }
 
-            IWagon standardWagon = _wagonFactory.CreateStandardWagon();
+            Wagon standardWagon = _wagonFactory.CreateStandardWagon();
 
             // checkt of het dier in de nieuwe standard wagon past en mag
             if (standardWagon.TryAddAnimal(animal))
@@ -83,7 +83,7 @@ namespace Circus_train
         {
             int count = 0;
 
-            foreach (IWagon wagon in _wagons)
+            foreach (Wagon wagon in _wagons)
             {
                 if (wagon is ExperimentalWagon)
                     count++;

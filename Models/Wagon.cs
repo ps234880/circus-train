@@ -6,7 +6,7 @@ using System.Text;
 
 namespace Circus_train.Models
 {
-    public abstract class Wagon : IWagon
+    public abstract class Wagon
     {
         // stores animal in wagon met de get property zodat je Animals. kan doen
         public List<Animal> Animals { get; } = new List<Animal>();

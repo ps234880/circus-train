@@ -8,12 +8,12 @@ namespace Circus_train.Factories
 {
     public class WagonFactory : IWagonFactory
     {
-        public IWagon CreateExperimentalWagon()
+        public Wagon CreateExperimentalWagon()
         {
             return new ExperimentalWagon();
         }
 
-        public IWagon CreateStandardWagon()
+        public Wagon CreateStandardWagon()
         {
             return new StandardWagon();
         }
