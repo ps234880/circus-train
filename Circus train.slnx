@@ -1,4 +1,4 @@
 <Solution>
-  <Project Path="../CircusTrain.Tests/CircusTrain.Tests.csproj" Id="48c2a854-47a3-4020-9ac0-c853214451df" />
-  <Project Path="Circus train.csproj" />
+  <Project Path="Circus train/Circus train.csproj" />
+  <Project Path="CircusTrainTests/CircusTrainTests.csproj" Id="da57e104-366a-4ead-a803-e140ecf6a2c2" />
 </Solution>
