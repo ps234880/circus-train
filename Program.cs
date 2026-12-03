@@ -1,5 +1,4 @@
-﻿using Circus_train;
-using Circus_train.Factories;
+﻿using Circus_train.Factories;
 using Circus_train.Interfaces;
 using Circus_train.Models;
 
